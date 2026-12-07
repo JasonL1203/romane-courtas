@@ -60,6 +60,12 @@ export type Projet = {
   video?: { plateforme: 'youtube' | 'vimeo'; id: string };
   // Vidéo hébergée sur le site : fichier .mp4 dans /public/projets/… et image d'attente
   fichier?: { src: string; affiche?: string };
+  // Lignes ajoutées sous le titre, à côté de Rôle et Année
+  infos?: { label: string; valeur: string }[];
+  // Phrase mise en avant, en grand
+  citation?: string;
+  // Blocs texte + image, en alternance
+  blocs?: { titre: string; texte: string[]; image: { src: string; legende: string; l: number; h: number } }[];
   // Détail des missions, par étape
   missions?: { titre: string; points: string[] }[];
   // Images de la fiche (l et h = largeur et hauteur du fichier en pixels)
@@ -89,49 +95,78 @@ export const projets: Projet[] = [
     categorie: 'Réalisation',
     annee: '2026',
     role: 'Réalisatrice',
-    resume: 'Épisode pilote d’une shortcom originale, écrit, produit et tourné à huit, avec son dossier de production complet.',
+    infos: [
+      { label: 'Format', valeur: 'Shortcom, épisodes de 3 min 30' },
+      { label: 'Cadre', valeur: 'ISCPA, équipe de huit' },
+    ],
+    resume: 'Sarah a 25 ans et une liste très longue de choses qui l’agacent. J’ai réalisé le pilote de sa série.',
     description: [
-      "Sarah, 25 ans, cynique et très terre-à-terre, raconte face caméra tout ce qu'elle ne supporte pas dans la vie de tous les jours. Chaque épisode enchaîne quatre sketchs d'environ 45 secondes, tous lancés par la même phrase : « Il y a une chose que je déteste ».",
-      "Le projet a été mené à l'ISCPA par une équipe de huit personnes réparties en trois pôles : écriture, production et réalisation. J'y ai tenu le rôle de réalisatrice, de la préparation jusqu'au suivi de la postproduction. Le pilote a été tourné à Paris en avril 2026.",
-      "La mise en scène reste au plus près de Sarah : plans serrés, regards caméra qui brisent le quatrième mur, caméra portée dans les échanges rapides. L'image joue sur des tons beige et marron, un peu moroses, que viennent casser les couleurs vives des personnages qui l'entourent. Les références assumées : Fleabag, Malcolm et Bref.",
+      "Un message laissé en vu, un ami en retard, des voisins qui font du bruit à minuit. Rien de grave, et pourtant ça peut gâcher une journée. La série part de ces petits agacements que tout le monde connaît. Sarah, cynique et très terre-à-terre, les subit un par un, puis se tourne vers la caméra et lâche toujours la même phrase.",
+      "Chaque épisode enchaîne quatre sketchs d'environ 45 secondes. Nous étions huit, répartis entre l'écriture, la production et la réalisation. J'ai réalisé et cadré le pilote, tourné à Paris en avril 2026, puis suivi sa postproduction.",
+    ],
+    citation: 'Il y a une chose que je déteste.',
+    blocs: [
+      {
+        titre: 'Tout se joue dans son regard',
+        texte: [
+          "Je voulais qu'on ait l'impression d'être assis à côté de Sarah. La caméra reste donc en plans serrés, sur elle comme sur les autres, pour attraper les réactions et les petits tics qui l'exaspèrent.",
+          "Quand elle s'adresse au spectateur, le cadre devient fixe et frontal. Dans les échanges rapides, je passe en caméra portée pour garder quelque chose de pris sur le vif. Fleabag et Malcolm m'ont servi de repères pour ces regards caméra.",
+        ],
+        image: { src: 'projets/shortcom/regard-camera.jpg', legende: 'Sarah face caméra, juste avant le titre du sketch', l: 1600, h: 900 },
+      },
+      {
+        titre: 'Un appartement dessiné plan par plan',
+        texte: [
+          "Avant le tournage, j'ai tracé le plan au sol du décor : où jouent les comédiens, par où ils passent, où se pose la caméra à chaque plan.",
+          "Avec le découpage technique, il fixe les valeurs de cadre et l'ordre des plans avant d'arriver sur le plateau. J'ai aussi participé au casting et préparé la liste du matériel.",
+        ],
+        image: { src: 'projets/shortcom/plan-au-sol.jpg', legende: 'Plan au sol du sketch « Ces voisins sans gêne »', l: 1155, h: 1238 },
+      },
+      {
+        titre: 'Des couleurs à son image',
+        texte: [
+          "Beige, marron, une lumière un peu automnale : le décor a l'humeur de Sarah. Elle porte des vêtements neutres, alors que son copain et sa meilleure amie arrivent en couleurs vives.",
+          "J'ai réuni ces intentions dans des moodboards, pour les lieux comme pour les personnages, en gardant en tête la sobriété de Bref. L'étalonnage a ensuite appuyé ces teintes.",
+        ],
+        image: { src: 'projets/shortcom/moodboard.jpg', legende: 'Moodboard des lieux', l: 1075, h: 1521 },
+      },
+      {
+        titre: 'Pas un blanc au montage',
+        texte: [
+          "Les plans s'enchaînent vite et le son ne s'arrête presque jamais. Une page qui se tourne, du scotch qu'on arrache, un bruit sec pour marquer la chute.",
+          "Le silence n'arrive que lorsqu'il sert la gêne. J'ai travaillé ce rythme avec le montage, puis suivi l'étalonnage et le mixage jusqu'à la version finale.",
+        ],
+        image: { src: 'projets/shortcom/image-96.jpg', legende: 'Extrait du pilote', l: 1600, h: 900 },
+      },
     ],
     missions: [
       {
-        titre: 'Préparation',
+        titre: 'Avant le tournage',
         points: [
-          'Moodboards de la série et de chaque sketch : décors, lieux, comédiens, ambiances',
-          'Note de réalisation du dossier de production',
-          'Casting et choix des comédiens',
-          'Plans au sol, découpage technique et liste du matériel',
+          'Moodboards de la série et de chaque sketch',
+          'Note de réalisation',
+          'Casting',
+          'Plans au sol et découpage technique',
+          'Liste du matériel',
         ],
       },
       {
-        titre: 'Tournage',
+        titre: 'Sur le plateau',
         points: [
-          'Réalisation de l’épisode pilote',
+          'Réalisation du pilote',
           'Direction des comédiens',
-          'Choix de cadrage, placements caméra et enchaînement des séquences',
-          'Ajustements face aux contraintes du plateau',
+          'Cadre et placements caméra',
+          'Arbitrages face aux imprévus',
         ],
       },
       {
-        titre: 'Postproduction',
-        points: [
-          'Travail du rythme avec le monteur',
-          'Suivi de l’étalonnage',
-          'Environnement sonore et mixage avec le mixeur',
-        ],
+        titre: 'Après le tournage',
+        points: ['Rythme du montage', 'Suivi de l’étalonnage', 'Ambiances sonores et mixage'],
       },
     ],
     teinte: ['#c6ff3d', '#1b2a00'],
     image: 'projets/shortcom/image-14.jpg',
     fichier: { src: 'projets/shortcom/extrait.mp4', affiche: 'projets/shortcom/image-14.jpg' },
-    galerie: [
-      { src: 'projets/shortcom/image-58.jpg', legende: 'Extrait du pilote', l: 1600, h: 900 },
-      { src: 'projets/shortcom/image-96.jpg', legende: 'Extrait du pilote', l: 1600, h: 900 },
-      { src: 'projets/shortcom/plan-au-sol.jpg', legende: 'Plan au sol', l: 1155, h: 1238 },
-      { src: 'projets/shortcom/moodboard.jpg', legende: 'Moodboard des lieux', l: 1075, h: 1521 },
-    ],
   },
   {
     slug: 'film-feministe',
