@@ -75,6 +75,7 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
           </div>
           <div class="modal__body">{p.description.map((d) => <p>{d}</p>)}</div>
         </div>
+        {p.enGrand && <p class="modal__citation serif">{p.enGrand}</p>}
         {p.citation && (
           <blockquote class="modal__citation serif">« {p.citation} »</blockquote>
         )}

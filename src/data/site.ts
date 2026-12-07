@@ -64,6 +64,8 @@ export type Projet = {
   infos?: { label: string; valeur: string }[];
   // Lien affiché sous l'accroche (film complet, site…)
   lien?: { label: string; url: string };
+  // Phrase ou chiffre mis en avant en grand, sans guillemets
+  enGrand?: string;
   // Phrase mise en avant, en grand
   citation?: string;
   // Blocs texte + image, en alternance
@@ -308,17 +310,66 @@ export const projets: Projet[] = [
     teinte: ['#ffd23d', '#2a2002'],
   },
   {
+    // Contenu réel, tiré de l'explication du projet.
     slug: 'myfuture',
     titre: 'Tournages MyFuture',
-    categorie: 'Production',
-    annee: '2022 — 2023',
-    role: 'Organisation & réalisation',
-    resume: 'Organisation et réalisation des tournages en alternance chez MyFuture.',
+    titreCarte: 'MyFuture',
+    categorie: 'YouTube & live',
+    annee: '', // [À COMPLÉTER] années de l'alternance
+    role: 'Cheffe de projet',
+    infos: [
+      { label: 'Format', valeur: 'Vidéos YouTube et directs' },
+      { label: 'Cadre', valeur: 'Alternance chez MyFuture' },
+    ],
+    resume: 'Des tournages partout en France, des vidéos pour YouTube et des événements en direct. Voici l’un des projets que j’ai pilotés pendant mon alternance.',
     description: [
-      "Pendant l'alternance chez MyFuture, production d'une trentaine de vidéos : portraits d'étudiants, présentations de formations et contenus courts pour les réseaux.",
-      "Préparation des tournages (repérages, plannings, autorisations), réalisation en petite équipe, puis suivi du montage et des retours jusqu'à la livraison finale.",
+      "Chez MyFuture, j'intervenais à chaque étape d'une production : préparer le projet, organiser le tournage, coordonner l'équipe et les intervenants, suivre la postproduction, puis gérer la diffusion en direct.",
+      "En parallèle des directs, je préparais et suivais les tournages menés avec une journaliste et un cadreur. Sur le projet présenté ici, j'étais cheffe de projet, du premier échange avec le client jusqu'à la mise en ligne.",
+    ],
+    lien: { label: 'Voir le projet complet sur YouTube', url: 'https://www.youtube.com/watch?v=cJBPqC7wx-I' },
+    enGrand: 'Plus de 300 directs en un an.',
+    blocs: [
+      {
+        titre: 'Partir du besoin du client',
+        texte: [
+          "Tout commence par des échanges avec le client, pour comprendre ce qu'il attend de la vidéo et ce qu'il veut montrer.",
+          "À partir de là, je planifie le tournage et je coordonne l'équipe pour que chacun sache où être, quand, et avec quel matériel.",
+        ],
+        image: { src: 'projets/myfuture/camera.jpg', legende: 'Installation avant une interview', l: 1200, h: 1600 },
+      },
+      {
+        titre: 'Le jour du tournage',
+        texte: [
+          "Sur place, je m'occupe du client et des intervenants, je surveille le planning et je coordonne l'équipe.",
+          "Il y a toujours un imprévu à régler. Et quand il manque quelqu'un dans le cadre, je fais aussi de la figuration.",
+        ],
+        image: { src: 'projets/myfuture/interview.jpg', legende: 'Interview en tournage', l: 1600, h: 1200 },
+      },
+      {
+        titre: 'Seule en régie pour le direct',
+        texte: [
+          "Les événements diffusés en direct, je les gérais en autonomie : la régie et la diffusion passaient par OBS.",
+          "Sur une année, j'ai organisé et réalisé plus de 300 de ces directs.",
+        ],
+        image: { src: 'projets/myfuture/regie-live.jpg', legende: 'La régie, quelques minutes avant un direct', l: 1200, h: 1600 },
+      },
+      {
+        titre: 'Du montage à YouTube',
+        texte: [
+          "Après le tournage, je supervise le montage avec le monteur et je suis l'étalonnage.",
+          "Je mets ensuite la vidéo en ligne sur YouTube, en soignant son référencement et en créant le chapitrage.",
+        ],
+        image: { src: 'projets/myfuture/regie-direct.jpg', legende: 'Poste de régie pendant une émission', l: 1200, h: 1600 },
+      },
+    ],
+    galerie: [
+      { src: 'projets/myfuture/plateau.jpg', legende: 'Plateau d’interview', l: 1600, h: 1200 },
+      { src: 'projets/myfuture/tournage-magasin.jpg', legende: 'Tournage en magasin', l: 1200, h: 1600 },
+      { src: 'projets/myfuture/retour-image.jpg', legende: 'Retour image pendant une interview', l: 1200, h: 1600 },
     ],
     teinte: ['#9b7bff', '#120a2a'],
+    image: 'projets/myfuture/camera.jpg',
+    fichier: { src: 'projets/myfuture/extrait.mp4', affiche: 'projets/myfuture/extrait.jpg' },
   },
 ];
 
@@ -343,9 +394,9 @@ export const parcours: { periode: string; structure: string; poste: string; text
   {
     periode: '2022 — 2023',
     structure: 'MyFuture',
-    poste: 'Alternance · Organisation & réalisation des tournages',
+    poste: 'Alternance · Cheffe de projet',
     texte:
-      'Une trentaine de vidéos produites dans l’année : repérages, feuilles de service, tournage en petite équipe, puis suivi du montage jusqu’à la livraison.',
+      'Plus de 300 événements diffusés en direct en un an, des tournages partout en France avec une journaliste et un cadreur, et le suivi des vidéos jusqu’à leur mise en ligne sur YouTube.',
   },
   {
     periode: 'Juillet — août 2024',
