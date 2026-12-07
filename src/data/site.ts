@@ -62,6 +62,8 @@ export type Projet = {
   fichier?: { src: string; affiche?: string };
   // Lignes ajoutées sous le titre, à côté de Rôle et Année
   infos?: { label: string; valeur: string }[];
+  // Lien affiché sous l'accroche (film complet, site…)
+  lien?: { label: string; url: string };
   // Phrase mise en avant, en grand
   citation?: string;
   // Blocs texte + image, en alternance
@@ -74,19 +76,6 @@ export type Projet = {
 
 // [À COMPLÉTER] années et descriptions FICTIVES, en attendant les vraies informations.
 export const projets: Projet[] = [
-  {
-    slug: 'bande-annonce',
-    titre: 'Bande-annonce',
-    categorie: 'Réalisation',
-    annee: '2023',
-    role: 'Réalisation · Montage',
-    resume: 'Réalisation complète d’une bande-annonce dans le cadre d’un projet d’école.',
-    description: [
-      "Projet de deuxième année d'école : imaginer et réaliser la bande-annonce d'un court métrage de fin d'études, en une minute trente, avec une équipe de quatre personnes.",
-      "Écriture du découpage, tournage sur deux jours en intérieur, puis montage, étalonnage et habillage sonore. La bande-annonce a été projetée lors de la soirée de présentation des films de l'école.",
-    ],
-    teinte: ['#2ee6c5', '#02261f'],
-  },
   {
     // Contenu réel, tiré du dossier de production et de l'explication du projet.
     slug: 'short-com',
@@ -169,17 +158,87 @@ export const projets: Projet[] = [
     fichier: { src: 'projets/shortcom/extrait.mp4', affiche: 'projets/shortcom/image-14.jpg' },
   },
   {
-    slug: 'film-feministe',
-    titre: 'Film féministe',
-    categorie: 'Fiction',
-    annee: '2023',
-    role: 'Assistanat de production',
-    resume: 'Participation à un film engagé autour des droits des femmes.',
+    // Contenu réel, tiré de l'explication du projet, de l'affiche et du générique du film.
+    slug: 'vengeresses',
+    titre: 'Vengeresses',
+    categorie: 'Production',
+    annee: '2025',
+    role: 'Chargée de production',
+    infos: [
+      { label: 'Format', valeur: 'Court-métrage de fiction, 30 min' },
+      { label: 'Réalisation', valeur: 'Louane Roguet' },
+    ],
+    resume: 'Quatre amies vengent les femmes qui viennent frapper à leur porte. Un film fait uniquement par des femmes, dont j’ai été l’une des trois chargées de production.',
     description: [
-      "Court métrage de fiction indépendant d'une vingtaine de minutes sur le harcèlement de rue, porté par une équipe bénévole et tourné à Paris sur un week-end.",
-      "Assistanat de production : feuilles de service, gestion des figurants, régie sur les décors extérieurs et suivi du petit budget du tournage.",
+      "Calliope, Giulia, Mata et Eden tiennent une organisation un peu spéciale. On vient leur raconter un copain qui refuse un avortement, un camarade qui humilie en public, et elles se chargent de la réponse. Leur règle numéro une : rien qui puisse mener à la mort.",
+      "Mon travail a commencé bien avant le premier clap et s'est terminé au dernier jour de tournage. Il tenait en une idée : que l'équipe puisse tourner dans de bonnes conditions et que le planning soit tenu.",
+    ],
+    lien: { label: 'Voir le film complet sur YouTube', url: 'https://www.youtube.com/watch?v=rlomG-PqJZM' },
+    citation: 'Un film uniquement réalisé par des femmes.',
+    blocs: [
+      {
+        titre: 'Tout caler avant le premier clap',
+        texte: [
+          "J'ai suivi les réunions de production où l'on organisait chaque étape du film. J'ai lu le scénario, pris part aux discussions sur son contenu et proposé des ajustements.",
+          "J'ai ensuite participé au plan de tournage, en tenant compte des contraintes de production, et tenu à jour la feuille de repérage qui rassemblait toutes les informations sur les lieux.",
+        ],
+        image: { src: 'projets/vengeresses/tournage-1.jpg', legende: 'Sur le tournage', l: 1600, h: 1067 },
+      },
+      {
+        titre: 'Des contrats en règle',
+        texte: [
+          "Un tournage, c'est aussi beaucoup de papiers. J'ai géré les documents administratifs des comédiens, préparé leurs contrats et suivi leur signature.",
+          "Je me suis aussi occupée des cessions de droit à l'image, et j'ai vérifié que rien ne manquait avant de tourner.",
+        ],
+        image: { src: 'projets/vengeresses/tournage-2.jpg', legende: 'Sur le tournage', l: 1067, h: 1600 },
+      },
+      {
+        titre: 'Tenir les horaires sur le plateau',
+        texte: [
+          "Pendant le tournage, j'ai pris part à la coordination générale de l'équipe. Je veillais au respect du planning et des horaires.",
+          "Avant chaque séquence, je vérifiais que le lieu était prêt et bien disponible.",
+        ],
+        image: { src: 'projets/vengeresses/tournage-3.jpg', legende: 'Sur le tournage', l: 1200, h: 1600 },
+      },
+      {
+        titre: 'Une équipe dont on prend soin',
+        texte: [
+          "Les journées sont longues et le film se fait mieux quand tout le monde va bien. J'ai veillé au bien-être de l'équipe et des comédiens.",
+          "Très concrètement, cela passait par l'organisation des repas et la gestion de la nourriture sur le tournage.",
+        ],
+        image: { src: 'projets/vengeresses/tournage-4.jpg', legende: 'Sur le tournage', l: 1600, h: 1066 },
+      },
+    ],
+    missions: [
+      {
+        titre: 'Préparation',
+        points: ['Réunions de production', 'Lecture du scénario et propositions', 'Plan de tournage', 'Feuille de repérage'],
+      },
+      {
+        titre: 'Administratif',
+        points: ['Dossiers des comédiens', 'Contrats des acteurs', 'Cessions de droit à l’image'],
+      },
+      {
+        titre: 'Tournage',
+        points: ['Coordination de l’équipe', 'Respect du planning', 'Lieux prêts et disponibles', 'Repas et bien-être de l’équipe'],
+      },
     ],
     teinte: ['#ff7ac8', '#2a0619'],
+    image: 'projets/vengeresses/affiche.jpg',
+    fichier: { src: 'projets/vengeresses/extrait.mp4', affiche: 'projets/vengeresses/extrait.jpg' },
+  },
+  {
+    slug: 'bande-annonce',
+    titre: 'Bande-annonce',
+    categorie: 'Réalisation',
+    annee: '2023',
+    role: 'Réalisation · Montage',
+    resume: 'Réalisation complète d’une bande-annonce dans le cadre d’un projet d’école.',
+    description: [
+      "Projet de deuxième année d'école : imaginer et réaliser la bande-annonce d'un court métrage de fin d'études, en une minute trente, avec une équipe de quatre personnes.",
+      "Écriture du découpage, tournage sur deux jours en intérieur, puis montage, étalonnage et habillage sonore. La bande-annonce a été projetée lors de la soirée de présentation des films de l'école.",
+    ],
+    teinte: ['#2ee6c5', '#02261f'],
   },
   {
     slug: 'jo-paris',
