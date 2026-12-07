@@ -606,6 +606,7 @@ function modal() {
 
   // dir 'down' : la fiche redescend (croix, Échap) ; 'up' : elle part vers le haut (défilement au-delà de la fin)
   const close = (dir: 'down' | 'up' = 'down') => {
+    if (current) current.querySelectorAll('video').forEach((v) => v.pause());
     if (!m.classList.contains('is-open') || closing) return;
     closing = true;
     gsap.timeline({
@@ -713,6 +714,7 @@ function modal() {
         ease: 'power2.in',
         onComplete: () => {
           $$('iframe[data-src]', prev).forEach((f) => f.setAttribute('src', 'about:blank'));
+          prev.querySelectorAll('video').forEach((v) => v.pause());
           gsap.set(prev, { autoAlpha: 1, y: 0 });
           prev.hidden = true;
           current = next;

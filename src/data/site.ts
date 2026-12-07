@@ -45,6 +45,8 @@ export const profil = {
 export type Projet = {
   slug: string;
   titre: string;
+  // Titre court affiché sous la carte du carrousel (sinon le titre)
+  titreCarte?: string;
   categorie: string;
   annee: string;
   role: string;
@@ -56,6 +58,12 @@ export type Projet = {
   image?: string;
   // Vidéo : { plateforme: 'youtube' | 'vimeo', id: '...' }
   video?: { plateforme: 'youtube' | 'vimeo'; id: string };
+  // Vidéo hébergée sur le site : fichier .mp4 dans /public/projets/… et image d'attente
+  fichier?: { src: string; affiche?: string };
+  // Détail des missions, par étape
+  missions?: { titre: string; points: string[] }[];
+  // Images de la fiche (l et h = largeur et hauteur du fichier en pixels)
+  galerie?: { src: string; legende: string; l: number; h: number }[];
 };
 
 // [À COMPLÉTER] années et descriptions FICTIVES, en attendant les vraies informations.
@@ -74,17 +82,56 @@ export const projets: Projet[] = [
     teinte: ['#2ee6c5', '#02261f'],
   },
   {
+    // Contenu réel, tiré du dossier de production et de l'explication du projet.
     slug: 'short-com',
-    titre: 'Short com',
+    titre: 'Une chose que je déteste',
+    titreCarte: 'Shortcom',
     categorie: 'Réalisation',
-    annee: '2024',
-    role: 'Réalisation',
-    resume: 'Un format court de communication, pensé pour les réseaux.',
+    annee: '2026',
+    role: 'Réalisatrice',
+    resume: 'Épisode pilote d’une shortcom originale, écrit, produit et tourné à huit, avec son dossier de production complet.',
     description: [
-      "Format vertical de 45 secondes pour présenter un événement étudiant sur Instagram et TikTok, avec un message simple : donner envie de venir en un coup d'œil.",
-      "Réalisation de bout en bout : idée, tournage au téléphone stabilisé, montage rythmé et sous-titres. Environ 12 000 vues en une semaine et une hausse nette des inscriptions.",
+      "Sarah, 25 ans, cynique et très terre-à-terre, raconte face caméra tout ce qu'elle ne supporte pas dans la vie de tous les jours. Chaque épisode enchaîne quatre sketchs d'environ 45 secondes, tous lancés par la même phrase : « Il y a une chose que je déteste ».",
+      "Le projet a été mené à l'ISCPA par une équipe de huit personnes réparties en trois pôles : écriture, production et réalisation. J'y ai tenu le rôle de réalisatrice, de la préparation jusqu'au suivi de la postproduction. Le pilote a été tourné à Paris en avril 2026.",
+      "La mise en scène reste au plus près de Sarah : plans serrés, regards caméra qui brisent le quatrième mur, caméra portée dans les échanges rapides. L'image joue sur des tons beige et marron, un peu moroses, que viennent casser les couleurs vives des personnages qui l'entourent. Les références assumées : Fleabag, Malcolm et Bref.",
+    ],
+    missions: [
+      {
+        titre: 'Préparation',
+        points: [
+          'Moodboards de la série et de chaque sketch : décors, lieux, comédiens, ambiances',
+          'Note de réalisation du dossier de production',
+          'Casting et choix des comédiens',
+          'Plans au sol, découpage technique et liste du matériel',
+        ],
+      },
+      {
+        titre: 'Tournage',
+        points: [
+          'Réalisation de l’épisode pilote',
+          'Direction des comédiens',
+          'Choix de cadrage, placements caméra et enchaînement des séquences',
+          'Ajustements face aux contraintes du plateau',
+        ],
+      },
+      {
+        titre: 'Postproduction',
+        points: [
+          'Travail du rythme avec le monteur',
+          'Suivi de l’étalonnage',
+          'Environnement sonore et mixage avec le mixeur',
+        ],
+      },
     ],
     teinte: ['#c6ff3d', '#1b2a00'],
+    image: 'projets/shortcom/image-14.jpg',
+    fichier: { src: 'projets/shortcom/extrait.mp4', affiche: 'projets/shortcom/image-14.jpg' },
+    galerie: [
+      { src: 'projets/shortcom/image-58.jpg', legende: 'Extrait du pilote', l: 1600, h: 900 },
+      { src: 'projets/shortcom/image-96.jpg', legende: 'Extrait du pilote', l: 1600, h: 900 },
+      { src: 'projets/shortcom/plan-au-sol.jpg', legende: 'Plan au sol', l: 1155, h: 1238 },
+      { src: 'projets/shortcom/moodboard.jpg', legende: 'Moodboard des lieux', l: 1075, h: 1521 },
+    ],
   },
   {
     slug: 'film-feministe',
