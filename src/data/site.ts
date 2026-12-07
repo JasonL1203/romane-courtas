@@ -68,6 +68,11 @@ export type Projet = {
   citation?: string;
   // Blocs texte + image, en alternance
   blocs?: { titre: string; texte: string[]; image: { src: string; legende: string; l: number; h: number } }[];
+  // Pages de documents (dossier, découpage, storyboard…) affichées en vignettes qu'on agrandit au clic.
+  // src = grande image, mini = vignette, paysage = page horizontale
+  documentsTitre?: string;
+  documentsTexte?: string;
+  documents?: { src: string; mini: string; titre: string; paysage: boolean }[];
   // Détail des missions, par étape
   missions?: { titre: string; points: string[] }[];
   // Images de la fiche (l et h = largeur et hauteur du fichier en pixels)
@@ -128,30 +133,19 @@ export const projets: Projet[] = [
         image: { src: 'projets/shortcom/image-96.jpg', legende: 'Extrait du pilote', l: 1600, h: 900 },
       },
     ],
-    missions: [
-      {
-        titre: 'Avant le tournage',
-        points: [
-          'Moodboards de la série et de chaque sketch',
-          'Note de réalisation',
-          'Casting',
-          'Plans au sol et découpage technique',
-          'Liste du matériel',
-        ],
-      },
-      {
-        titre: 'Sur le plateau',
-        points: [
-          'Réalisation du pilote',
-          'Direction des comédiens',
-          'Cadre et placements caméra',
-          'Arbitrages face aux imprévus',
-        ],
-      },
-      {
-        titre: 'Après le tournage',
-        points: ['Rythme du montage', 'Suivi de l’étalonnage', 'Ambiances sonores et mixage'],
-      },
+    documentsTitre: 'Le dossier de réalisation',
+    documentsTexte: 'Tout ce que j’ai préparé avant de tourner, tel que je l’ai remis dans le dossier de production.',
+    documents: [
+      { src: 'projets/shortcom/dossier/note-realisation.jpg', mini: 'projets/shortcom/dossier/note-realisation-mini.jpg', titre: 'Note de réalisation', paysage: false },
+      { src: 'projets/shortcom/dossier/moodboard-lieux.jpg', mini: 'projets/shortcom/dossier/moodboard-lieux-mini.jpg', titre: 'Moodboard des lieux', paysage: false },
+      { src: 'projets/shortcom/dossier/moodboard-personnages.jpg', mini: 'projets/shortcom/dossier/moodboard-personnages-mini.jpg', titre: 'Moodboard des personnages', paysage: false },
+      { src: 'projets/shortcom/dossier/decoupage-1.jpg', mini: 'projets/shortcom/dossier/decoupage-1-mini.jpg', titre: 'Découpage technique', paysage: true },
+      { src: 'projets/shortcom/dossier/decoupage-2.jpg', mini: 'projets/shortcom/dossier/decoupage-2-mini.jpg', titre: 'Découpage technique, suite', paysage: true },
+      { src: 'projets/shortcom/dossier/storyboard-1.jpg', mini: 'projets/shortcom/dossier/storyboard-1-mini.jpg', titre: 'Storyboard', paysage: false },
+      { src: 'projets/shortcom/dossier/storyboard-2.jpg', mini: 'projets/shortcom/dossier/storyboard-2-mini.jpg', titre: 'Storyboard, suite', paysage: false },
+      { src: 'projets/shortcom/dossier/plan-au-sol-1.jpg', mini: 'projets/shortcom/dossier/plan-au-sol-1-mini.jpg', titre: 'Plan au sol', paysage: false },
+      { src: 'projets/shortcom/dossier/plan-au-sol-2.jpg', mini: 'projets/shortcom/dossier/plan-au-sol-2-mini.jpg', titre: 'Plan au sol, suite', paysage: false },
+      { src: 'projets/shortcom/dossier/liste-materiel.jpg', mini: 'projets/shortcom/dossier/liste-materiel-mini.jpg', titre: 'Liste du matériel', paysage: false },
     ],
     teinte: ['#c6ff3d', '#1b2a00'],
     image: 'projets/shortcom/image-14.jpg',

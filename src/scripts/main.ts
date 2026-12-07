@@ -733,7 +733,47 @@ function modal() {
     }),
   );
   $$('[data-close]', m).forEach((b) => b.addEventListener('click', () => close()));
-  window.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  // visionneuse : une page de document en grand, avec précédent / suivant
+  const vis = $('[data-visionneuse]', m);
+  const visImg = vis ? $<HTMLImageElement>('[data-vis-img]', vis) : null;
+  const visTitre = vis ? $('[data-vis-titre]', vis) : null;
+  let visListe: HTMLElement[] = [];
+  let visIndex = 0;
+  const visMontre = (i: number) => {
+    if (!vis || !visImg || !visListe.length) return;
+    visIndex = (i + visListe.length) % visListe.length;
+    const b = visListe[visIndex];
+    visImg.src = b.dataset.doc!;
+    visImg.alt = b.dataset.docTitre || '';
+    if (visTitre) visTitre.textContent = b.dataset.docTitre || '';
+  };
+  const visFerme = () => {
+    if (!vis || vis.hidden) return;
+    gsap.to(vis, { autoAlpha: 0, duration: 0.25, onComplete: () => { vis.hidden = true; visListe[visIndex]?.focus({ preventScroll: true }); } });
+  };
+  if (vis) {
+    m.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-doc]');
+      if (!b || !current) return;
+      visListe = $$('[data-doc]', current);
+      vis.hidden = false;
+      visMontre(visListe.indexOf(b));
+      gsap.fromTo(vis, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 });
+      if (visImg && !reduce) gsap.fromTo(visImg, { scale: 0.9, y: 30 }, { scale: 1, y: 0, duration: 0.6, ease: 'expo.out' });
+    });
+    $$('[data-vis-fermer]', vis).forEach((b) => b.addEventListener('click', visFerme));
+    $('[data-vis-prec]', vis)?.addEventListener('click', () => visMontre(visIndex - 1));
+    $('[data-vis-suiv]', vis)?.addEventListener('click', () => visMontre(visIndex + 1));
+  }
+  window.addEventListener('keydown', (e) => {
+    if (vis && !vis.hidden) {
+      if (e.key === 'Escape') visFerme();
+      if (e.key === 'ArrowLeft') visMontre(visIndex - 1);
+      if (e.key === 'ArrowRight') visMontre(visIndex + 1);
+      return;
+    }
+    if (e.key === 'Escape') close();
+  });
 }
 
 /* ── Horloge de Paris ───────────────────────────────── */
