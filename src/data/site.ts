@@ -582,19 +582,6 @@ export const projets: Projet[] = [
     image: 'projets/jo-paris/entree.jpg',
     couverture: { src: 'projets/jo-paris/salle.jpg', legende: 'La salle d’escrime du Grand Palais' },
   },
-  {
-    slug: 'figuration',
-    titre: 'Figuration',
-    categorie: 'Plateau',
-    annee: '2021 — 2023',
-    role: 'Figuration',
-    resume: 'Plusieurs expériences de figuration sur des tournages.',
-    description: [
-      "Une dizaine de jours de figuration sur des séries télévisées, un long métrage et deux publicités tournées en Île-de-France.",
-      "L'occasion d'observer de près le fonctionnement d'un plateau : rôle de la régie, enchaînement des prises, communication entre mise en scène et équipes techniques.",
-    ],
-    teinte: ['#ffd23d', '#2a2002'],
-  },
 ];
 
 // Pour chaque étape : image (logo ou photo) affichée au survol.
