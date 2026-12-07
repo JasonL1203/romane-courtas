@@ -151,7 +151,7 @@ export const projets: Projet[] = [
     ],
     teinte: ['#c6ff3d', '#1b2a00'],
     image: 'projets/shortcom/image-14.jpg',
-    fichier: { src: 'projets/shortcom/extrait.mp4', affiche: 'projets/shortcom/image-14.jpg' },
+    video: { plateforme: 'youtube', id: 'uvqVN2ZCMEQ' }, // pilote complet
   },
   {
     // Contenu réel, tiré de l'explication du projet, de l'affiche et du générique du film.
@@ -279,6 +279,7 @@ export const projets: Projet[] = [
     ],
     teinte: ['#2ee6c5', '#02261f'],
     image: 'projets/bande-annonce/tournage.jpg',
+    video: { plateforme: 'youtube', id: '7lmdxlspELI' },
   },
   {
     slug: 'jo-paris',
