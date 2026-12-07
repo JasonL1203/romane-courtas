@@ -82,7 +82,7 @@ export type Projet = {
   // Détail des missions, par étape
   missions?: { titre: string; points: string[] }[];
   // Images de la fiche (l et h = largeur et hauteur du fichier en pixels)
-  galerie?: { src: string; legende: string; l: number; h: number }[];
+  galerie?: { src: string; legende: string; l: number; h: number; clip?: string }[];
 };
 
 // [À COMPLÉTER] années et descriptions FICTIVES, en attendant les vraies informations.
@@ -454,17 +454,60 @@ export const projets: Projet[] = [
     couverture: { src: 'projets/canal-sport/plateau.jpg', legende: 'Plateau d’une émission' },
   },
   {
+    // Contenu réel, tiré de l'explication du projet.
     slug: 'jo-paris',
-    titre: 'Jeux de Paris',
-    categorie: 'Événementiel sportif',
+    titre: 'Jeux Olympiques de Paris 2024',
+    titreCarte: 'Paris 2024',
+    categorie: 'Événementiel',
     annee: '2024',
-    role: 'Renfort événementiel',
-    resume: 'Aide à l’organisation sur l’événementiel des Jeux Olympiques de Paris.',
+    role: 'Responsable des accès',
+    infos: [
+      { label: 'Site', valeur: 'Grand Palais' },
+      { label: 'Équipe', valeur: 'Six personnes' },
+    ],
+    resume: 'Au Grand Palais, jusqu’à 6 000 spectateurs à faire entrer. J’étais responsable des accès du site, avec une équipe de six personnes.',
     description: [
-      "Renfort sur un site de compétition des Jeux Olympiques de Paris, au sein de l'équipe chargée de l'accueil des médias et des délégations.",
-      "Gestion des accréditations, orientation des équipes de tournage et coordination des flux les jours d'épreuves. Une expérience intense sur un événement de dimension mondiale.",
+      "Pendant les Jeux, je supervisais le contrôle des accès du Grand Palais. Depuis un local de supervision, je suivais en temps réel le nombre de spectateurs entrés, je repérais les anomalies de billetterie et j'intervenais dès qu'une fraude ou un problème se répétait.",
+      "Le reste du temps, j'étais sur le terrain, à accueillir et orienter les spectateurs. Il fallait être présente en continu, coordonner l'équipe et réagir vite au moindre imprévu.",
+    ],
+    enGrand: 'Jusqu’à 6 000 spectateurs.',
+    blocs: [
+      {
+        titre: 'Un œil sur chaque entrée',
+        texte: [
+          "Je gérais la billetterie et le contrôle des accès du grand public sur tout le site. Depuis un poste central, je voyais les entrées se remplir et le compteur de spectateurs monter.",
+          "Je vérifiais que les lecteurs de billets et les imprimantes fonctionnaient, je surveillais les anomalies et les tentatives de fraude, et je tranchais quand il le fallait pour que les files continuent d'avancer.",
+        ],
+        image: { src: 'projets/jo-paris/entree.jpg', legende: 'Une entrée du Grand Palais', l: 900, h: 1600 },
+      },
+      {
+        titre: 'Six personnes à placer au bon endroit',
+        texte: [
+          "Mon équipe était répartie sur les différentes entrées. J'organisais les postes et je déplaçais les agents selon l'affluence.",
+          "Je leur présentais le matériel et je les accompagnais dans son utilisation. Je restais en lien avec eux à distance pour régler les difficultés, et je coordonnais notre travail avec les prestataires, On Location et Wetix.",
+        ],
+        image: { src: 'projets/jo-paris/avant-ouverture.jpg', legende: 'La salle avant l’arrivée du public', l: 900, h: 1600 },
+      },
+      {
+        titre: 'Accueillir le monde entier',
+        texte: [
+          "Aux entrées, j'accueillais les spectateurs, je contrôlais leurs billets et je les orientais dans le site. J'ai aussi reçu des personnalités publiques, politiques et sportives, et des délégations étrangères.",
+          "Les visiteurs venaient de plus de 200 pays. Je parlais des langues étrangères tous les jours.",
+        ],
+        image: { src: 'projets/jo-paris/supporters.jpg', legende: 'Le public pendant une épreuve', l: 720, h: 1280, clip: 'projets/jo-paris/supporters.mp4' },
+      },
+    ],
+    galerie: [
+      { src: 'projets/jo-paris/assaut.jpg', legende: 'Un assaut d’escrime', l: 720, h: 1280, clip: 'projets/jo-paris/assaut.mp4' },
+      { src: 'projets/jo-paris/presentation.jpg', legende: 'Présentation des équipes', l: 1200, h: 1600 },
+      { src: 'projets/jo-paris/nef.jpg', legende: 'Sous la nef', l: 1200, h: 1600 },
+      { src: 'projets/jo-paris/drapeaux.jpg', legende: 'Les drapeaux sous la verrière', l: 900, h: 1600 },
+      { src: 'projets/jo-paris/ambiance.jpg', legende: 'La salle pendant une épreuve', l: 900, h: 1600 },
+      { src: 'projets/jo-paris/grand-palais.jpg', legende: 'Le Grand Palais aux couleurs des Jeux', l: 1200, h: 1600 },
     ],
     teinte: ['#3d8bff', '#020f2a'],
+    image: 'projets/jo-paris/entree.jpg',
+    couverture: { src: 'projets/jo-paris/salle.jpg', legende: 'La salle d’escrime du Grand Palais' },
   },
   {
     slug: 'figuration',
@@ -508,9 +551,9 @@ export const parcours: { periode: string; structure: string; poste: string; text
   },
   {
     periode: 'Juillet — août 2024',
-    structure: 'Jeux Olympiques de Paris',
-    poste: 'Événementiel sportif',
+    structure: 'Jeux Olympiques de Paris 2024',
+    poste: 'Responsable des accès · Grand Palais',
     texte:
-      'Renfort sur un site de compétition : accueil des équipes médias, gestion des accréditations et coordination des flux le jour des épreuves.',
+      'Supervision du contrôle des accès d’un site pouvant accueillir 6 000 spectateurs, management d’une équipe de six personnes et accueil de visiteurs venus de plus de 200 pays.',
   },
 ];

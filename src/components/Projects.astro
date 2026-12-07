@@ -134,7 +134,9 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
           <div class="modal__galerie">
             {p.galerie.map((g) => (
               <figure>
-                <img src={base + g.src} alt={g.legende} width={g.l} height={g.h} loading="lazy" decoding="async" />
+                {g.clip
+                  ? <video src={base + g.clip} poster={base + g.src} width={g.l} height={g.h} muted loop playsinline preload="none" data-boucle aria-label={g.legende}></video>
+                  : <img src={base + g.src} alt={g.legende} width={g.l} height={g.h} loading="lazy" decoding="async" />}
                 <figcaption>{g.legende}</figcaption>
               </figure>
             ))}
@@ -305,7 +307,7 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
   .modal__missions li { padding: 10px 0; border-top: 1px solid rgba(13,13,12,.1); font-size: 16px; line-height: 1.4; }
   .modal__galerie { columns: 2; column-gap: clamp(14px, 2vw, 28px); margin-top: clamp(48px, 8vh, 96px); }
   .modal__galerie figure { margin: 0 0 clamp(14px, 2vw, 28px); break-inside: avoid; }
-  .modal__galerie img { display: block; width: 100%; height: auto; border-radius: 14px; background: #e4e0d6; box-shadow: 0 30px 50px -34px rgba(13, 13, 12, .6); }
+  .modal__galerie img, .modal__galerie video { display: block; width: 100%; height: auto; border-radius: 14px; background: #e4e0d6; box-shadow: 0 30px 50px -34px rgba(13, 13, 12, .6); }
   .modal__galerie figcaption { margin-top: 8px; font-size: 13px; color: #6b6861; }
   @media (max-width: 760px) {
     .modal__missions { grid-template-columns: 1fr; }
