@@ -569,6 +569,7 @@ function modal() {
     opener = from;
     $$('[data-project]', m).forEach((a) => (a.hidden = a !== current));
     $$('iframe[data-src]', current).forEach((f) => (f.setAttribute('src', f.dataset.src!)));
+    $$<HTMLVideoElement>('video[data-boucle]', current).forEach((v) => void v.play().catch(() => {}));
     panel.scrollTop = 0;
     m.classList.add('is-open');
     document.documentElement.classList.add('fiche-ouverte');
@@ -749,7 +750,7 @@ function modal() {
   };
   const visFerme = () => {
     if (!vis || vis.hidden) return;
-    gsap.to(vis, { autoAlpha: 0, duration: 0.25, onComplete: () => { vis.hidden = true; visListe[visIndex]?.focus({ preventScroll: true }); } });
+    gsap.to(vis, { autoAlpha: 0, duration: 0.25, onComplete: () => { vis.hidden = true; } });
   };
   if (vis) {
     m.addEventListener('click', (e) => {

@@ -67,12 +67,14 @@ export type Projet = {
   // Phrase mise en avant, en grand
   citation?: string;
   // Blocs texte + image, en alternance
-  blocs?: { titre: string; texte: string[]; image: { src: string; legende: string; l: number; h: number } }[];
+  blocs?: { titre: string; texte: string[]; image: { src: string; legende: string; l: number; h: number; clip?: string } }[];
+  // (clip = petite vidéo muette qui tourne en boucle à la place de l'image)
   // Pages de documents (dossier, découpage, storyboard…) affichées en vignettes qu'on agrandit au clic.
   // src = grande image, mini = vignette, paysage = page horizontale
   documentsTitre?: string;
   documentsTexte?: string;
-  documents?: { src: string; mini: string; titre: string; paysage: boolean }[];
+  // l, h = taille de la vignette ; suite = pages suivantes du même document
+  documents?: { src: string; mini: string; titre: string; paysage: boolean; l?: number; h?: number; suite?: string[] }[];
   // Détail des missions, par étape
   missions?: { titre: string; points: string[] }[];
   // Images de la fiche (l et h = largeur et hauteur du fichier en pixels)
@@ -222,17 +224,61 @@ export const projets: Projet[] = [
     fichier: { src: 'projets/vengeresses/extrait.mp4', affiche: 'projets/vengeresses/extrait.jpg' },
   },
   {
+    // Contenu réel, tiré de l'explication du projet, du document d'écriture et du découpage technique.
     slug: 'bande-annonce',
-    titre: 'Bande-annonce',
+    titre: 'L’Autre',
+    titreCarte: 'Bande-annonce',
     categorie: 'Réalisation',
-    annee: '2023',
-    role: 'Réalisation · Montage',
-    resume: 'Réalisation complète d’une bande-annonce dans le cadre d’un projet d’école.',
+    annee: '', // [À COMPLÉTER] année du projet
+    role: 'Réalisatrice',
+    infos: [
+      { label: 'Format', valeur: 'Bande-annonce' },
+      { label: 'Équipe', valeur: 'Quatre personnes' },
+    ],
+    resume: 'Will raconte à son psy qu’un autre lui-même cherche à prendre sa place. Une bande-annonce écrite, tournée et montée à quatre.',
     description: [
-      "Projet de deuxième année d'école : imaginer et réaliser la bande-annonce d'un court métrage de fin d'études, en une minute trente, avec une équipe de quatre personnes.",
-      "Écriture du découpage, tournage sur deux jours en intérieur, puis montage, étalonnage et habillage sonore. La bande-annonce a été projetée lors de la soirée de présentation des films de l'école.",
+      "Tout part d'un cabinet de psy. Will, épuisé, essaie d'expliquer ce qui lui arrive : un miroir qui ne renvoie plus tout à fait son reflet, un ascenseur qui s'ouvre sur une forêt, un lit qui l'avale. Et de l'autre côté, son double qui l'attend.",
+      "Nous étions quatre et chacun faisait un peu tout, y compris jouer. J'ai mené le projet de la première idée jusqu'au montage final : l'écriture, le découpage, la réalisation sur le tournage, puis le suivi de la postproduction.",
+    ],
+    citation: 'De quoi êtes-vous venu me parler aujourd’hui ?',
+    blocs: [
+      {
+        titre: 'Cinq synopsis avant le bon',
+        texte: [
+          "Le thème imposait de l'action et un monde parallèle. J'ai animé la recherche d'idées : les rêves, les miroirs, les portes qu'il ne faut pas ouvrir. C'est le double qui est resté.",
+          "J'ai ensuite écrit le synopsis, repris cinq fois, puis construit le séquencier et rédigé le scénario. La boucle finale, où la première question du psy revient, date de ces réécritures.",
+        ],
+        image: { src: 'projets/bande-annonce/scenario.jpg', legende: 'Première page du scénario', l: 1060, h: 1500 },
+      },
+      {
+        titre: 'Réaliser en comptant les minutes',
+        texte: [
+          "J'ai découpé la bande-annonce en sept scènes et une trentaine de plans, avec pour chacun le cadre, l'ambiance, le son et le temps prévu au tournage.",
+          "Sur le plateau, j'assurais la réalisation. Je tenais aussi le timing et les feuilles de script pour suivre les plans et les prises, et je répartissais les tâches entre nous quatre. Tout a été tourné en deux jours.",
+        ],
+        image: { src: 'projets/bande-annonce/tournage.jpg', legende: 'Tournage de la scène du cabinet', l: 1200, h: 1600 },
+      },
+      {
+        titre: 'Courir avec la caméra',
+        texte: [
+          "Dans la forêt, Will fuit vers un portail de lumière. Les cinq plans de la scène sont tournés caméra portée, au plus près de sa course.",
+          "Pour le portail, une lampe fait face à l'objectif et l'exposition monte à mesure que Will s'approche, jusqu'à brûler l'image. J'ai ensuite suivi le montage et les choix de postproduction jusqu'à la version finale.",
+        ],
+        image: { src: 'projets/bande-annonce/coulisses.jpg', legende: 'Dans les coulisses de la scène en forêt', l: 540, h: 960, clip: 'projets/bande-annonce/coulisses.mp4' },
+      },
+    ],
+    documentsTitre: 'De l’idée au plan de tournage',
+    documentsTexte: 'Les documents d’écriture et de préparation, dans l’ordre où je les ai produits.',
+    documents: [
+      { src: 'projets/bande-annonce/dossier/idees.jpg', mini: 'projets/bande-annonce/dossier/idees-mini.jpg', titre: 'Recherche d’idées', paysage: false, l: 637, h: 900 },
+      { src: 'projets/bande-annonce/dossier/synopsis.jpg', mini: 'projets/bande-annonce/dossier/synopsis-mini.jpg', titre: 'Synopsis', paysage: false, l: 637, h: 900 },
+      { src: 'projets/bande-annonce/dossier/sequencier-1.jpg', mini: 'projets/bande-annonce/dossier/sequencier-1-mini.jpg', titre: 'Séquencier', paysage: false, l: 637, h: 900, suite: ['projets/bande-annonce/dossier/sequencier-2.jpg', 'projets/bande-annonce/dossier/sequencier-3.jpg', 'projets/bande-annonce/dossier/sequencier-4.jpg'] },
+      { src: 'projets/bande-annonce/dossier/scenario-1.jpg', mini: 'projets/bande-annonce/dossier/scenario-1-mini.jpg', titre: 'Scénario', paysage: false, l: 637, h: 900, suite: ['projets/bande-annonce/dossier/scenario-2.jpg'] },
+      { src: 'projets/bande-annonce/dossier/decoupage-1.jpg', mini: 'projets/bande-annonce/dossier/decoupage-1-mini.jpg', titre: 'Découpage technique', paysage: true, l: 900, h: 494, suite: ['projets/bande-annonce/dossier/decoupage-2.jpg', 'projets/bande-annonce/dossier/decoupage-3.jpg', 'projets/bande-annonce/dossier/decoupage-4.jpg', 'projets/bande-annonce/dossier/decoupage-5.jpg', 'projets/bande-annonce/dossier/decoupage-6.jpg', 'projets/bande-annonce/dossier/decoupage-7.jpg'] },
+      { src: 'projets/bande-annonce/dossier/plan-de-tournage.jpg', mini: 'projets/bande-annonce/dossier/plan-de-tournage-mini.jpg', titre: 'Plan de tournage', paysage: true, l: 900, h: 442 },
     ],
     teinte: ['#2ee6c5', '#02261f'],
+    image: 'projets/bande-annonce/tournage.jpg',
   },
   {
     slug: 'jo-paris',

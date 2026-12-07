@@ -30,7 +30,7 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
               </div>
               <div class="card__info">
                 <h3 class="card__title">{p.titreCarte ?? p.titre}</h3>
-                <span class="card__cat">{p.categorie} · {p.annee}</span>
+                <span class="card__cat">{p.annee ? `${p.categorie} · ${p.annee}` : p.categorie}</span>
               </div>
             </button>
           </li>
@@ -50,7 +50,7 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
           <h3 class="modal__title">{p.titre}</h3>
           <dl class="modal__meta">
             <div><dt>Rôle</dt><dd>{p.role}</dd></div>
-            <div><dt>Année</dt><dd>{p.annee}</dd></div>
+            {p.annee && <div><dt>Année</dt><dd>{p.annee}</dd></div>}
             {p.infos
               ? p.infos.map((x) => <div><dt>{x.label}</dt><dd>{x.valeur}</dd></div>)
               : <div><dt>Catégorie</dt><dd>{p.categorie}</dd></div>}
@@ -83,7 +83,9 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
             {p.blocs.map((b) => (
               <section class={`bloc${b.image.h > b.image.l ? ' bloc--haut' : ''}`}>
                 <figure class="bloc__fig">
-                  <img src={base + b.image.src} alt={b.image.legende} width={b.image.l} height={b.image.h} loading="lazy" decoding="async" />
+                  {b.image.clip
+                    ? <video src={base + b.image.clip} poster={base + b.image.src} width={b.image.l} height={b.image.h} muted loop playsinline preload="none" data-boucle aria-label={b.image.legende}></video>
+                    : <img src={base + b.image.src} alt={b.image.legende} width={b.image.l} height={b.image.h} loading="lazy" decoding="async" />}
                   <figcaption>{b.image.legende}</figcaption>
                 </figure>
                 <div class="bloc__txt">
@@ -103,10 +105,13 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
             <ul class="docs__grille">
               {p.documents.map((d) => (
                 <li class={d.paysage ? 'doc doc--paysage' : 'doc'}>
-                  <button type="button" data-doc={base + d.src} data-doc-titre={d.titre} aria-label={`Agrandir : ${d.titre}`}>
-                    <img src={base + d.mini} alt="" width={d.paysage ? 900 : 636} height={d.paysage ? 636 : 900} loading="lazy" decoding="async" />
+                  <button type="button" data-doc={base + d.src} data-doc-titre={d.suite ? `${d.titre} (1/${d.suite.length + 1})` : d.titre} aria-label={`Agrandir : ${d.titre}`}>
+                    <img src={base + d.mini} alt="" width={d.l ?? (d.paysage ? 900 : 636)} height={d.h ?? (d.paysage ? 636 : 900)} loading="lazy" decoding="async" />
                   </button>
-                  <span>{d.titre}</span>
+                  <span>{d.titre}{d.suite && <em> · {d.suite.length + 1} pages</em>}</span>
+                  {d.suite && d.suite.map((x, k) => (
+                    <button type="button" hidden data-doc={base + x} data-doc-titre={`${d.titre} (${k + 2}/${d.suite!.length + 1})`}></button>
+                  ))}
                 </li>
               ))}
             </ul>
@@ -267,6 +272,8 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
   .doc button:hover img, .doc button:focus-visible img { transform: translateY(-8px) rotateX(4deg) scale(1.02); box-shadow: 0 46px 60px -32px rgba(13, 13, 12, .8), 0 4px 10px rgba(13, 13, 12, .14); }
   .doc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .doc span { display: block; margin-top: 12px; font-size: 14px; font-weight: 500; }
+  .doc span em { font-style: normal; font-weight: 400; color: #6b6861; }
+  .doc button[hidden] { display: none; }
   @media (max-width: 860px) {
     .docs__tete { grid-template-columns: 1fr; }
     .docs__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -313,8 +320,9 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
   .bloc:nth-child(even) .bloc__fig { order: 2; }
   .bloc--haut, .bloc--haut:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .bloc__fig { margin: 0; }
-  .bloc__fig img { display: block; width: 100%; height: auto; border-radius: 16px; background: #e4e0d6; box-shadow: 0 50px 80px -46px rgba(13, 13, 12, .7), 0 24px 40px -28px rgba(13, 13, 12, .45); }
+  .bloc__fig img, .bloc__fig video { display: block; width: 100%; height: auto; border-radius: 16px; background: #e4e0d6; box-shadow: 0 50px 80px -46px rgba(13, 13, 12, .7), 0 24px 40px -28px rgba(13, 13, 12, .45); }
   .bloc--haut .bloc__fig { justify-self: center; width: min(100%, 520px); }
+  .bloc__fig:has(video) { width: min(100%, 400px); }
   .bloc__fig figcaption { margin-top: 12px; font-size: 13px; color: #6b6861; }
   .bloc__txt { max-width: 46ch; font-size: 18px; }
   .bloc__txt h4 { margin: 0 0 20px; font-family: var(--f-display); font-weight: 600; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
