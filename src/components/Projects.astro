@@ -59,6 +59,8 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
         <div class="modal__video">
           {p.fichier ? (
             <video controls playsinline preload="none" poster={p.fichier.affiche ? base + p.fichier.affiche : undefined} src={base + p.fichier.src}></video>
+          ) : p.couverture ? (
+            <img class="modal__couv" src={base + p.couverture.src} alt={p.couverture.legende} loading="lazy" decoding="async" />
           ) : p.video ? (
             <iframe data-src={embedUrl(p.video)} title={p.titre} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
           ) : (
@@ -262,6 +264,7 @@ const embedUrl = (v?: { plateforme: 'youtube' | 'vimeo'; id: string }) =>
   .modal__video { aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 60px 100px -50px rgba(13, 13, 12, .75), 0 30px 50px -30px rgba(13, 13, 12, .5); }
   .modal__video iframe, .modal__video video { display: block; width: 100%; height: 100%; border: 0; }
   .modal__video video { object-fit: cover; background: #000; }
+  .modal__couv { display: block; width: 100%; height: 100%; object-fit: cover; }
   .modal__docs { margin-top: clamp(64px, 12vh, 150px); padding-top: 28px; border-top: 1px solid rgba(13,13,12,.15); }
   .docs__tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(32px, 5vh, 56px); }
   .docs__tete h4 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.02; letter-spacing: -.03em; }

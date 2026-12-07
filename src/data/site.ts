@@ -62,6 +62,8 @@ export type Projet = {
   fichier?: { src: string; affiche?: string };
   // Lignes ajoutées sous le titre, à côté de Rôle et Année
   infos?: { label: string; valeur: string }[];
+  // Grande image d'ouverture, pour une fiche sans vidéo
+  couverture?: { src: string; legende: string };
   // Lien affiché sous l'accroche (film complet, site…)
   lien?: { label: string; url: string };
   // Phrase ou chiffre mis en avant en grand, sans guillemets
@@ -370,7 +372,7 @@ export const projets: Projet[] = [
           "Une émission commence par sa préparation éditoriale. Je sélectionne les contenus, je structure le déroulé et j'en tire le conducteur, le document qui décrit l'émission ligne par ligne.",
           "Je cherche aussi tout ce qu'il faut pour la fabriquer : les clips, les pochettes d'albums, les éléments graphiques.",
         ],
-        image: { src: 'projets/cstar/top-streaming.jpg', legende: 'Le plateau de Top Streaming', l: 1024, h: 768 },
+        image: { src: 'projets/cstar/plateau-2.jpg', legende: 'Sur le plateau', l: 768, h: 1024 },
       },
       {
         titre: 'Trois tournages chaque vendredi',
@@ -396,6 +398,60 @@ export const projets: Projet[] = [
     ],
     teinte: ['#ff5a3d', '#2a0802'],
     image: 'projets/cstar/plateau.jpg',
+    couverture: { src: 'projets/cstar/top-streaming.jpg', legende: 'Le plateau de Top Streaming' },
+  },
+  {
+    // Contenu réel, tiré de l'explication du projet.
+    slug: 'canal-sport',
+    titre: 'Émissions sportives CANAL+',
+    titreCarte: 'CANAL+ Sport',
+    categorie: 'Télévision',
+    annee: '', // [À COMPLÉTER] années
+    role: 'Assistante de production',
+    infos: [
+      { label: 'Service', valeur: 'Production des chaînes sportives' },
+      { label: 'Antennes', valeur: 'Sept chaînes' },
+    ],
+    resume: 'Une vingtaine de programmes sportifs, en direct ou prêts à diffuser. Je fais le lien entre celles et ceux qui préparent les émissions et les équipes qui les mettent à l’antenne.',
+    description: [
+      "Je travaille au service de production des chaînes sportives de CANAL+, parmi lesquelles GOLF+, CANAL+ SPORT360, CANAL+ SPORT, CANAL+ FOOT et CANAL+ PREMIUM. Je prépare les programmes, je les suis jusqu'à leur diffusion et je coordonne tout le monde autour : journalistes, rédaction, régie, équipes techniques.",
+      "Les rendez-vous changent d'une semaine à l'autre : soirées de Ligue des Champions, Golf+ Le Mag, Trail 360, Histoire de Champions, directs du DP World Tour. Il faut garder une vue d'ensemble de la programmation, anticiper les besoins et réagir vite.",
+    ],
+    enGrand: 'Sept chaînes, une vingtaine de programmes.',
+    blocs: [
+      {
+        titre: 'Préparer chaque émission',
+        texte: [
+          "Avant une émission, je rédige les feuilles de service, les plans de table et les feuilles d'affectation des flux internationaux.",
+          "Je fais aussi circuler l'information entre les journalistes, la rédaction et la régie, pour que les besoins de production soient connus avant le jour J.",
+        ],
+        image: { src: 'projets/canal-sport/preparation.jpg', legende: 'En régie, les documents de préparation à portée de main', l: 1200, h: 1600 },
+      },
+      {
+        titre: 'Garder l’antenne à l’heure',
+        texte: [
+          "Chaque jour, je supervise la diffusion : je suis les conducteurs antenne, je vérifie les livraisons et je contrôle que chaque élément est bien là.",
+          "Un retard, un changement d'horaire, un programme manquant : je préviens les équipes concernées et je transmets ce qu'il faut pour que l'antenne ne s'arrête jamais.",
+        ],
+        image: { src: 'projets/canal-sport/regie.jpg', legende: 'Une régie', l: 1600, h: 1200 },
+      },
+      {
+        titre: 'Sur place, les soirs d’événement',
+        texte: [
+          "Certaines émissions se fabriquent hors des studios. Je participe aux plans de production et je suis les besoins en amont de l'événement.",
+          "Le jour venu, je supervise la production sur site, jusqu'à la diffusion en direct.",
+        ],
+        image: { src: 'projets/canal-sport/bord-de-terrain.jpg', legende: 'Bord de terrain, un soir de match', l: 1200, h: 1600 },
+      },
+    ],
+    galerie: [
+      { src: 'projets/canal-sport/histoire-de-champions.jpg', legende: 'En régie pendant une émission', l: 1200, h: 1600 },
+      { src: 'projets/canal-sport/regie-match.jpg', legende: 'Régie, un soir de match', l: 1200, h: 1600 },
+      { src: 'projets/canal-sport/trail-360.jpg', legende: 'En régie pendant Trail 360', l: 900, h: 1600 },
+    ],
+    teinte: ['#3d8bff', '#020f2a'],
+    image: 'projets/canal-sport/bord-de-terrain.jpg',
+    couverture: { src: 'projets/canal-sport/plateau.jpg', legende: 'Plateau d’une émission' },
   },
   {
     slug: 'jo-paris',
@@ -432,9 +488,9 @@ export const parcours: { periode: string; structure: string; poste: string; text
   {
     periode: '2024 — 2025',
     structure: 'Canal+ Sport',
-    poste: 'Alternance · Gestion de production',
+    poste: 'Assistante de production',
     texte:
-      'Suivi des budgets de tournage des magazines foot et rugby, préparation des devis prestataires et coordination des plannings entre rédaction, équipes techniques et régie.',
+      'Coordination d’une vingtaine de programmes sportifs sur sept chaînes : préparation des émissions, suivi de la diffusion et supervision sur site des productions externes.',
   },
   {
     periode: '2023 — 2024',
