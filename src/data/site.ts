@@ -21,7 +21,7 @@ export const profil = {
     "Je fais passer les projets audiovisuels de l'idée au plateau : organisation des tournages, coordination des équipes et gestion de production, du sport en direct aux films engagés.",
   bio: [
     // [À COMPLÉTER] texte de remplacement à réécrire avec tes mots
-    "Trois alternances, chez MyFuture, CSTART et Canal+ Sport, m'ont appris à tenir un planning, un budget et une équipe quand tout va vite.",
+    "Trois alternances, chez MyFuture, CSTAR et Canal+ Sport, m'ont appris à tenir un planning, un budget et une équipe quand tout va vite.",
     "Côté terrain, j'ai fait de la figuration, j'ai donné un coup de main à l'événementiel des Jeux de Paris et j'ai participé à un film féministe. Côté création, je réalise des bandes-annonces et des formats courts.",
   ],
   chiffres: [
@@ -284,32 +284,6 @@ export const projets: Projet[] = [
     video: { plateforme: 'youtube', id: '7lmdxlspELI' },
   },
   {
-    slug: 'jo-paris',
-    titre: 'Jeux de Paris',
-    categorie: 'Événementiel sportif',
-    annee: '2024',
-    role: 'Renfort événementiel',
-    resume: 'Aide à l’organisation sur l’événementiel des Jeux Olympiques de Paris.',
-    description: [
-      "Renfort sur un site de compétition des Jeux Olympiques de Paris, au sein de l'équipe chargée de l'accueil des médias et des délégations.",
-      "Gestion des accréditations, orientation des équipes de tournage et coordination des flux les jours d'épreuves. Une expérience intense sur un événement de dimension mondiale.",
-    ],
-    teinte: ['#3d8bff', '#020f2a'],
-  },
-  {
-    slug: 'figuration',
-    titre: 'Figuration',
-    categorie: 'Plateau',
-    annee: '2021 — 2023',
-    role: 'Figuration',
-    resume: 'Plusieurs expériences de figuration sur des tournages.',
-    description: [
-      "Une dizaine de jours de figuration sur des séries télévisées, un long métrage et deux publicités tournées en Île-de-France.",
-      "L'occasion d'observer de près le fonctionnement d'un plateau : rôle de la régie, enchaînement des prises, communication entre mise en scène et équipes techniques.",
-    ],
-    teinte: ['#ffd23d', '#2a2002'],
-  },
-  {
     // Contenu réel, tiré de l'explication du projet.
     slug: 'myfuture',
     titre: 'Tournages MyFuture',
@@ -371,6 +345,84 @@ export const projets: Projet[] = [
     image: 'projets/myfuture/camera.jpg',
     fichier: { src: 'projets/myfuture/extrait.mp4', affiche: 'projets/myfuture/extrait.jpg' },
   },
+  {
+    // Contenu réel, tiré de l'explication du projet.
+    slug: 'cstar',
+    titre: 'Émissions musicales CSTAR',
+    titreCarte: 'CSTAR',
+    categorie: 'Télévision',
+    annee: '', // [À COMPLÉTER] années de l'alternance
+    role: 'Assistante de production',
+    infos: [
+      { label: 'Chaîne', valeur: 'CSTAR, groupe CANAL+' },
+      { label: 'Cadre', valeur: 'Master 1 en alternance' },
+    ],
+    resume: 'Sept émissions musicales par semaine, dont trois tournées chaque vendredi. J’en ai produit deux en autonomie : DNM et Top Streaming.',
+    description: [
+      "CSTAR est la chaîne musicale du groupe CANAL+. J'y ai fait mon master 1 en alternance, à la production de ses émissions de clips et de classements.",
+      "En plus de DNM et de Top Streaming, j'ai participé à cinq autres programmes : Top France, Top Rock, Top CSTAR, Top CSTAR Europe 2 et Top Albums. J'ai suivi chaque émission d'un bout à l'autre, de la préparation éditoriale à la livraison à l'antenne.",
+    ],
+    enGrand: 'Sept émissions par semaine.',
+    blocs: [
+      {
+        titre: 'Choisir, ordonner, écrire le conducteur',
+        texte: [
+          "Une émission commence par sa préparation éditoriale. Je sélectionne les contenus, je structure le déroulé et j'en tire le conducteur, le document qui décrit l'émission ligne par ligne.",
+          "Je cherche aussi tout ce qu'il faut pour la fabriquer : les clips, les pochettes d'albums, les éléments graphiques.",
+        ],
+        image: { src: 'projets/cstar/top-streaming.jpg', legende: 'Le plateau de Top Streaming', l: 1024, h: 768 },
+      },
+      {
+        titre: 'Trois tournages chaque vendredi',
+        texte: [
+          "J'organise et je supervise les tournages en plateau avec les équipes techniques. Pendant les sessions, je veille à ce que tout se déroule bien et que le conducteur soit respecté.",
+          "C'est aussi moi qui envoie les visuels sur les écrans du plateau, avec un outil dédié.",
+        ],
+        image: { src: 'projets/cstar/plateau.jpg', legende: 'Pendant un tournage en plateau', l: 768, h: 1024 },
+      },
+      {
+        titre: 'Suivre l’émission jusqu’à l’antenne',
+        texte: [
+          "Après le plateau, je fais le lien avec la postproduction. Je suis le montage et le mixage, et je vérifie que chaque élément éditorial, visuel et sonore est bien à sa place.",
+          "Quand le programme est prêt à diffuser, je coordonne sa livraison avec les équipes antenne, dans les délais.",
+        ],
+        image: { src: 'projets/cstar/regie.jpg', legende: 'En régie', l: 768, h: 1024 },
+      },
+    ],
+    documentsTitre: 'Un conducteur de Top Streaming',
+    documentsTexte: 'Plateaux, clips, classement de la semaine, durées : tout le déroulé d’une émission tient sur ce document.',
+    documents: [
+      { src: 'projets/cstar/conducteur.jpg', mini: 'projets/cstar/conducteur-mini.jpg', titre: 'Conducteur de Top Streaming', paysage: true, l: 1400, h: 712 },
+    ],
+    teinte: ['#ff5a3d', '#2a0802'],
+    image: 'projets/cstar/plateau.jpg',
+  },
+  {
+    slug: 'jo-paris',
+    titre: 'Jeux de Paris',
+    categorie: 'Événementiel sportif',
+    annee: '2024',
+    role: 'Renfort événementiel',
+    resume: 'Aide à l’organisation sur l’événementiel des Jeux Olympiques de Paris.',
+    description: [
+      "Renfort sur un site de compétition des Jeux Olympiques de Paris, au sein de l'équipe chargée de l'accueil des médias et des délégations.",
+      "Gestion des accréditations, orientation des équipes de tournage et coordination des flux les jours d'épreuves. Une expérience intense sur un événement de dimension mondiale.",
+    ],
+    teinte: ['#3d8bff', '#020f2a'],
+  },
+  {
+    slug: 'figuration',
+    titre: 'Figuration',
+    categorie: 'Plateau',
+    annee: '2021 — 2023',
+    role: 'Figuration',
+    resume: 'Plusieurs expériences de figuration sur des tournages.',
+    description: [
+      "Une dizaine de jours de figuration sur des séries télévisées, un long métrage et deux publicités tournées en Île-de-France.",
+      "L'occasion d'observer de près le fonctionnement d'un plateau : rôle de la régie, enchaînement des prises, communication entre mise en scène et équipes techniques.",
+    ],
+    teinte: ['#ffd23d', '#2a2002'],
+  },
 ];
 
 // Pour chaque étape : image (logo ou photo) affichée au survol.
@@ -386,10 +438,10 @@ export const parcours: { periode: string; structure: string; poste: string; text
   },
   {
     periode: '2023 — 2024',
-    structure: 'CSTART',
-    poste: 'Alternance · Gestion',
+    structure: 'CSTAR · groupe CANAL+',
+    poste: 'Alternance · Assistante de production',
     texte:
-      'Gestion administrative de projets audiovisuels : contrats des intervenants, suivi des factures, tableaux de bord de production et lien quotidien avec les clients.',
+      'Sept émissions musicales par semaine : production en autonomie de DNM et de Top Streaming, participation à cinq autres programmes, des conducteurs à la livraison à l’antenne.',
   },
   {
     periode: '2022 — 2023',
