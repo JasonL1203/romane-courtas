@@ -83,6 +83,12 @@ export type Projet = {
   missions?: { titre: string; points: string[] }[];
   // Images de la fiche (l et h = largeur et hauteur du fichier en pixels)
   galerie?: { src: string; legende: string; l: number; h: number; clip?: string }[];
+  // Épisode audio à écouter dans la fiche
+  audio?: { src: string; titre: string; texte?: string };
+  // Vidéos verticales avec le son, lancées à la demande
+  clipsTitre?: string;
+  clipsTexte?: string;
+  clips?: { src: string; affiche: string; titre: string }[];
 };
 
 // [À COMPLÉTER] années et descriptions FICTIVES, en attendant les vraies informations.
@@ -452,6 +458,73 @@ export const projets: Projet[] = [
     teinte: ['#3d8bff', '#020f2a'],
     image: 'projets/canal-sport/bord-de-terrain.jpg',
     couverture: { src: 'projets/canal-sport/plateau.jpg', legende: 'Plateau d’une émission' },
+  },
+  {
+    // Contenu réel, tiré de l'explication du projet.
+    slug: 'rayon-x',
+    titre: 'Rayon X, un podcast pour Decathlon',
+    titreCarte: 'Rayon X',
+    categorie: 'Podcast',
+    annee: '', // [À COMPLÉTER] année
+    role: 'Cheffe de projet',
+    infos: [
+      { label: 'Cadre', valeur: 'Projet d’école, sur une commande de Decathlon' },
+      { label: 'Équipe', valeur: 'Cinq personnes' },
+    ],
+    resume: 'Une série de podcasts sur les objets de sport que personne ne regarde. J’ai piloté l’équipe de cinq personnes qui a produit l’épisode pilote, et j’ai conçu son plan de lancement.',
+    description: [
+      "Decathlon voulait une nouvelle série de podcasts. Pour y répondre, nous avons d'abord créé notre agence de production, Pod Makers, puis imaginé Rayon X : chaque épisode raconte un objet de sport du quotidien, son histoire, sa fabrication et ses anecdotes, avec un invité.",
+      "Le pilote, « À couper le sifflet », est consacré au sifflet d'arbitre de football. Nous l'avons enregistré en studio, puis décliné en version vidéo et en trois extraits verticaux pour les réseaux sociaux.",
+    ],
+    citation: 'On passe les objets au scanner.',
+    audio: { src: 'projets/rayon-x/pilote.mp3', titre: 'Écouter le pilote', texte: 'Épisode 1, « À couper le sifflet ». Dix minutes.' },
+    blocs: [
+      {
+        titre: 'Une agence avant la série',
+        texte: [
+          "Tout a commencé par l'agence. J'ai participé à la recherche du nom, à l'identité visuelle et à la charte graphique de Pod Makers.",
+          "Nous avons ensuite travaillé la proposition éditoriale pour Decathlon, puis l'écriture, jusqu'à la préparation de l'épisode pilote.",
+        ],
+        image: { src: 'projets/rayon-x/podmakers.jpg', legende: 'Le logo de notre agence', l: 1024, h: 1024 },
+      },
+      {
+        titre: 'Cinq personnes, cinq pôles',
+        texte: [
+          "J'ai réparti les rôles selon les compétences de chacun et construit le planning de production. Je suivais les échéances et je coordonnais les pôles : éditorial, audio, vidéo, communication et marketing.",
+          "J'ai supervisé l'enregistrement en studio, puis le montage et le mixage. Je validais chaque version, et chaque livrable avant sa remise au client.",
+        ],
+        image: { src: 'projets/rayon-x/extrait-2.jpg', legende: 'L’enregistrement en studio', l: 720, h: 1280 },
+      },
+      {
+        titre: 'Préparer la sortie',
+        texte: [
+          "Un épisode ne suffit pas, il faut aussi qu'il trouve son public. J'ai conçu et rédigé le plan de lancement de la série.",
+          "J'y ai fixé les objectifs marketing et leurs indicateurs, la stratégie de communication, les formats de contenus par plateforme et le calendrier de lancement.",
+        ],
+        image: { src: 'projets/rayon-x/plan/p-14.jpg', legende: 'Le calendrier de lancement', l: 1406, h: 1988 },
+      },
+    ],
+    clipsTitre: 'Trois extraits pour les réseaux',
+    clipsTexte: 'Des vidéos verticales et sous-titrées, tirées de l’épisode, pour TikTok, Instagram et YouTube Shorts.',
+    clips: [
+      { src: 'projets/rayon-x/extrait-1.mp4', affiche: 'projets/rayon-x/extrait-1.jpg', titre: 'Extrait 1' },
+      { src: 'projets/rayon-x/extrait-2.mp4', affiche: 'projets/rayon-x/extrait-2.jpg', titre: 'Extrait 2' },
+      { src: 'projets/rayon-x/extrait-3.mp4', affiche: 'projets/rayon-x/extrait-3.jpg', titre: 'Extrait 3' },
+    ],
+    documentsTitre: 'Le plan de lancement',
+    documentsTexte: 'Objectifs, cible, plateformes, calendrier et budget : le document que j’ai rédigé pour accompagner la sortie, et la page de présentation de l’épisode.',
+    documents: [
+      { src: 'projets/rayon-x/plan/p-01.jpg', mini: 'projets/rayon-x/plan/p-01-mini.jpg', titre: 'Concept et objectifs marketing', paysage: false, l: 637, h: 900, suite: ['projets/rayon-x/plan/p-02.jpg', 'projets/rayon-x/plan/p-03.jpg', 'projets/rayon-x/plan/p-04.jpg'] },
+      { src: 'projets/rayon-x/plan/p-05.jpg', mini: 'projets/rayon-x/plan/p-05-mini.jpg', titre: 'Objectifs et KPI', paysage: false, l: 637, h: 900 },
+      { src: 'projets/rayon-x/plan/p-06.jpg', mini: 'projets/rayon-x/plan/p-06-mini.jpg', titre: 'Cible', paysage: false, l: 637, h: 900, suite: ['projets/rayon-x/plan/p-07.jpg'] },
+      { src: 'projets/rayon-x/plan/p-08.jpg', mini: 'projets/rayon-x/plan/p-08-mini.jpg', titre: 'Stratégie de communication', paysage: false, l: 637, h: 900, suite: ['projets/rayon-x/plan/p-09.jpg', 'projets/rayon-x/plan/p-10.jpg', 'projets/rayon-x/plan/p-11.jpg', 'projets/rayon-x/plan/p-12.jpg', 'projets/rayon-x/plan/p-13.jpg'] },
+      { src: 'projets/rayon-x/plan/p-14.jpg', mini: 'projets/rayon-x/plan/p-14-mini.jpg', titre: 'Calendrier de lancement', paysage: false, l: 637, h: 900 },
+      { src: 'projets/rayon-x/plan/p-15.jpg', mini: 'projets/rayon-x/plan/p-15-mini.jpg', titre: 'Budget', paysage: false, l: 637, h: 900, suite: ['projets/rayon-x/plan/p-16.jpg', 'projets/rayon-x/plan/p-17.jpg'] },
+      { src: 'projets/rayon-x/page-episode.jpg', mini: 'projets/rayon-x/page-episode-mini.jpg', titre: 'Page de l’épisode', paysage: false, l: 636, h: 900 },
+    ],
+    teinte: ['#6f6bff', '#0b0a3a'],
+    image: 'projets/rayon-x/logo.jpg',
+    couverture: { src: 'projets/rayon-x/couverture.jpg', legende: 'Le visuel de la série Rayon X' },
   },
   {
     // Contenu réel, tiré de l'explication du projet.
